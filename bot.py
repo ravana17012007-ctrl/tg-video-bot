@@ -6,7 +6,7 @@ import telebot
 from telebot import types
 import yt_dlp
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "9190673398:AAErO0jIhI1hMRkifcxdCNLfKN5UMjqzieo")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "PASTE_YOUR_BOT_TOKEN")
 bot = telebot.TeleBot(BOT_TOKEN)
 app = Flask(__name__)
 
@@ -100,17 +100,25 @@ def handle_yt_quality(call):
     prefix = f"yt_{call.message.message_id}_"
     outtmpl = os.path.join(DOWNLOAD_DIR, f"{prefix}%(title).30s.%(ext)s")
 
+    yt_extractor = {
+        "youtube": {
+            "player_client": ["tv_embedded", "android", "web"]
+        }
+    }
+
     if choice == "mp3":
         opts = {
             "outtmpl": outtmpl,
             "format": "bestaudio/best",
             "postprocessors": [{"key": "FFmpegExtractAudio", "preferredcodec": "mp3"}],
+            "extractor_args": yt_extractor,
             "quiet": True,
         }
     else:
         opts = {
             "outtmpl": outtmpl,
             "format": f"best[height<={choice}][ext=mp4]/best[height<={choice}]/best",
+            "extractor_args": yt_extractor,
             "quiet": True,
         }
 
