@@ -6,7 +6,7 @@ import telebot
 from telebot import types
 import yt_dlp
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "PASTE_YOUR_BOT_TOKEN")
+BOT_TOKEN = os.environ.get("BOT_TOKEN", "9190673398:AAErO0jIhI1hMRkifcxdCNLfKN5UMjqzieo")
 bot = telebot.TeleBot(BOT_TOKEN)
 app = Flask(__name__)
 
